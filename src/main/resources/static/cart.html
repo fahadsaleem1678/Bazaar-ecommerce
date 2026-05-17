@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Bazaar</title>
+    <link rel="icon" type="image/png" href="assets/images/Bazaar.png">
+    <link rel="shortcut icon" type="image/png" href="assets/images/Bazaar.png">
+    <link rel="apple-touch-icon" href="assets/images/Bazaar.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="assets/images/sleek_bazaar_logo.jpg" alt="Bazaar Logo" class="me-2">
+                <span class="text-white fw-bold">BAZAAR</span>
+            </a>
+            <div class="ms-auto">
+                <a href="index.html" class="nav-link">Back to Shopping</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="d-flex align-items-center mb-4">
+            <img src="assets/images/sleek_bazaar_logo.jpg" alt="Bazaar Logo" class="page-header-logo me-3">
+            <h2 class="mb-0">Your Shopping Cart</h2>
+        </div>
+
+        <div class="row">
+            <!-- Cart Items -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-0">
+                        <div id="cart-items-container">
+                            <!-- Dynamic Item List -->
+                            <div class="text-center py-5">Loading cart...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm">
+                    <div class="card-header-green py-3">
+                        <h5 class="mb-0">Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <span id="summary-subtotal">Rs 0.00</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span>Tax (Estimated)</span>
+                            <span>Rs 0.00</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fw-bold">Total</span>
+                            <span class="fw-bold text-success fs-5" id="summary-total">Rs 0.00</span>
+                        </div>
+                        <button class="btn btn-primary w-100 py-2" onclick="initiateCheckout()">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Secure Checkout</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="checkout-form">
+                        <div class="mb-3">
+                            <label class="form-label">Shipping Address</label>
+                            <textarea class="form-control" id="ship-address" rows="2" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Payment Method</label>
+                            <select class="form-select" id="pay-method">
+                                <option value="CREDIT_CARD">Credit/Debit Card</option>
+                                <option value="CASH_ON_DELIVERY">Cash on Delivery</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Card Details (Hidden for COD) -->
+                        <div id="card-details" class="p-3 bg-light rounded mb-3">
+                            <div class="mb-2">
+                                <label class="form-label small">Card Number</label>
+                                <input type="text" class="form-control form-control-sm" placeholder="0000 0000 0000 0000">
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <label class="form-label small">Expiry</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="MM/YY">
+                                </div>
+                                <div class="col-6">
+                                    <label class="form-label small">CVV</label>
+                                    <input type="text" class="form-control form-control-sm" placeholder="123">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info py-2 small">
+                            <i class="fas fa-info-circle"></i> Payment is securely processed. Total: <strong id="checkout-total">Rs 0.00</strong>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary w-100" onclick="processPayment()">Pay Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-4">
+                <div class="mb-3">
+                    <img src="assets/images/sleek_bazaar_logo.jpg" alt="Bazaar Logo" class="mb-3" style="max-width: 100px; border-radius: 8px;">
+                </div>
+                <div class="mb-3 text-success">
+                    <i class="fas fa-check-circle fa-4x"></i>
+                </div>
+                <h4>Payment Successful!</h4>
+                <p class="text-muted">Your order has been placed successfully.</p>
+                <div class="bg-light p-3 rounded mb-3 text-start">
+                    <div class="d-flex justify-content-between">
+                        <span>Order ID:</span>
+                        <strong id="receipt-id">#12345</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Amount Paid:</span>
+                        <strong id="receipt-amount">Rs 0.00</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span>Status:</span>
+                        <span class="badge bg-success" id="receipt-status">Confirmed</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn btn-outline-success">Continue Shopping</a>
+                <a href="profile.html" class="btn btn-primary">Track Order</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

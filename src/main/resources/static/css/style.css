@@ -1,0 +1,258 @@
+/* Bazaar E-Commerce Frontend - Design System */
+
+:root {
+    --primary-green: #9ebba5;
+    --hover-green: #749a76;
+    --background-color: #FFFFFF;
+    --card-background: #F9F9F9;
+    --text-primary: #333333;
+    --navbar-gradient: linear-gradient(90deg, #5b895d 0%, #719a73 100%);
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-top: 80px; /* Space for fixed navbar */
+}
+
+/* Layout Rules */
+.navbar {
+    background: var(--navbar-gradient) !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand img {
+    height: 40px;
+    width: auto;
+    border-radius: 4px;
+    background: white;
+    padding: 2px;
+}
+
+/* Navbar Toggler */
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Navbar links (in green navbar) */
+.navbar .nav-link {
+    color: white !important;
+    font-weight: 500;
+    margin-left: 15px;
+}
+
+.navbar .nav-link:hover {
+    color: #e8f5e9 !important;
+}
+
+/* Ensure all navbar links are visible */
+.navbar-nav .nav-link {
+    color: white !important;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #e8f5e9 !important;
+}
+
+/* Card Styles */
+.card {
+    border: none;
+    background-color: var(--card-background);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.card-header-green {
+    background-color: var(--primary-green);
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 5px 5px 0 0 !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-green);
+    border-color: var(--hover-green);
+}
+
+.btn-outline-green {
+    color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.btn-outline-green:hover {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+/* Search Section */
+.search-container {
+    background: #f1f8e9;
+    padding: 30px 0;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+/* Auth Page */
+.auth-container {
+    max-width: 500px;
+    margin: 50px auto;
+}
+
+/* Tab Navigation (Auth, Dashboard, etc.) */
+.nav-tabs .nav-link {
+    color: var(--text-primary) !important;
+    background-color: white;
+    border: 1px solid #dee2e6;
+}
+
+.nav-tabs .nav-link:hover {
+    color: var(--primary-green) !important;
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--primary-green) !important;
+    background-color: white;
+    font-weight: bold;
+    border-bottom: 3px solid var(--primary-green);
+}
+
+/* List Group Items (Profile sidebar) */
+.list-group-item {
+    color: var(--text-primary) !important;
+    background-color: white;
+    border: 1px solid #dee2e6;
+}
+
+.list-group-item:hover {
+    color: var(--primary-green) !important;
+    background-color: #f8f9fa;
+    border-color: var(--primary-green);
+}
+
+.list-group-item.active {
+    color: white !important;
+    background-color: var(--primary-green) !important;
+    border-color: var(--primary-green) !important;
+}
+
+.list-group-item.active:hover {
+    color: white !important;
+    background-color: var(--hover-green) !important;
+}
+
+/* Product Grid */
+.product-img-container {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    overflow: hidden;
+}
+
+.product-img-container img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Dual Rating Modal */
+.rating-group {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.star-rating {
+    color: #ffc107;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #f1f8e9 0%, #e8f5e9 100%);
+    margin-top: 20px;
+    border-radius: 10px;
+    padding: 60px 20px !important;
+}
+
+.hero-logo {
+    max-width: 300px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    background: white;
+    padding: 20px;
+}
+
+/* Footer */
+footer {
+    margin-top: 50px;
+    background-color: #f8f9fa;
+    padding: 30px 0;
+    border-top: 1px solid #e9ecef;
+}
+
+.footer-logo {
+    max-width: 120px;
+    height: auto;
+    border-radius: 8px;
+    background: white;
+    padding: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Auth Page Logo */
+.auth-logo {
+    max-width: 80px;
+    height: auto;
+    border-radius: 8px;
+    background: white;
+    padding: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Page Header Logo */
+.page-header-logo {
+    max-width: 60px;
+    height: auto;
+    border-radius: 8px;
+    background: white;
+    padding: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Responsive adjustments for hero section */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 40px 15px !important;
+    }
+    
+    .hero-logo {
+        max-width: 200px;
+        margin-bottom: 20px !important;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+}

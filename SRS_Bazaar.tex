@@ -1,0 +1,163 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\geometry{margin=1in}
+\setcounter{tocdepth}{3} % Include sections, subsections, and subsubsections in TOC
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{1em}{}
+
+\title{Software Requirements Specification\\
+\large Bazaar E-Commerce Platform (Release 1.0)}
+\author{Presented by:\\
+Fahad Saleem (22i-0764)\\
+Muhammad Asad Mehdi (22i-1120)\\
+\vspace{0.5cm}
+Submitted to:\\
+Sir Majid Hussain}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Purpose}
+The purpose of this document is to specify the software requirements for the Bazaar E-Commerce Platform (Release 1.0). This document describes the scope of the product, which encompasses web-based user interfaces for Administrators, Sellers, and Buyers, as well as the backend MySQL database integration required to manage the complete e-commerce lifecycle. It covers the functional requirements for product management, order processing, payment handling, and review systems.
+
+\subsection{Product Scope}
+The Bazaar E-Commerce Platform is a specialized Java Spring Boot web application that simulates a competitive e-commerce ecosystem designed to challenge established platforms like Daraz. The software aims to provide a seamless interface for:
+
+\begin{itemize}
+    \item Sellers to list products, manage inventory, and track earnings with reduced commission fees.
+    \item Buyers to browse products, make purchases, track orders, and submit reviews.
+    \item Administrators to oversee platform operations, manage users, and generate reports.
+\end{itemize}
+
+\textbf{Strategic Goals:} The product relates to the strategic goal of developing a functional, industry-relevant application that demonstrates how competitive pricing strategies (specifically lower commission fees) can attract sellers and improve the overall marketplace ecosystem. By reducing the commission burden on sellers compared to platforms like Daraz, Bazaar aims to create a more seller-friendly environment while maintaining platform sustainability. This approach helps increase Bazaar's Marketplace Gross Value (MGV) by increasing the number of sellers in the onboarding process. The lower commission structure serves as a key differentiator that:
+
+\begin{itemize}
+    \item Attracts more sellers to join the platform, expanding the product catalog and variety.
+    \item Encourages existing sellers to list more products, increasing inventory depth.
+    \item Creates a competitive advantage that drives seller acquisition and retention.
+    \item Ultimately increases transaction volume and marketplace value through a larger seller base.
+\end{itemize}
+
+The platform bridges the gap between theoretical software engineering concepts and practical implementation by integrating Database Management, Web Development (Spring Boot), Design Patterns, and System Architecture into a single cohesive solution.
+
+\subsection{Title}
+Bazaar E-Commerce Platform - A Competitive Marketplace with Reduced Commission Structure
+
+\subsection{Objectives}
+The major aims to be achieved through this project are:
+
+\begin{itemize}
+    \item \textbf{Web Application Implementation:} Develop a user-friendly Spring Boot-based web interface for distinct roles (Buyer, Seller, Admin).
+    \item \textbf{Data Management:} Utilize a MySQL database to securely manage records for users, products, orders, transactions, and reviews.
+    \item \textbf{Operational Functionality:} Enable full CRUD (Create, Read, Update, Delete) operations for product listing, order management, cart handling, and payment processing.
+    \item \textbf{Competitive Advantage:} Implement a flexible commission system that allows sellers to pay lower fees compared to major competitors like Daraz, attracting more sellers to the platform.
+    \item \textbf{Review System:} Implement a dual rating system where buyers can rate both product quality and seller service separately.
+    \item \textbf{Reporting:} Generate automated reports for sellers (earnings), buyers (order history), and administrators (platform analytics).
+\end{itemize}
+
+\subsection{Problem Statement}
+
+\textbf{Context \& Reason for Choice:} E-commerce platforms represent one of the fastest-growing technology sectors globally, with platforms like Daraz, Amazon, and Shopify dominating the market. However, sellers often face high commission fees (typically 10-15\% or more) that significantly impact their profit margins. This project was chosen to address this market gap by creating a competitive alternative that offers lower commission rates while maintaining platform sustainability.
+
+\textbf{Problem Addressed:} Current e-commerce platforms charge high commission fees that reduce seller profitability, making it difficult for small and medium-sized businesses to compete effectively. Additionally, fragmented systems for order management, inventory tracking, and payment processing lead to inefficiency and lack of visibility. This project addresses the need for a centralized digital system where:
+
+\begin{itemize}
+    \item Sellers can list products with transparent, competitive commission rates (typically 5-8\% compared to Daraz's 10-15\%).
+    \item Buyers can access a wide variety of products at competitive prices due to sellers' lower operational costs.
+    \item Administrators can view comprehensive platform analytics and manage operations efficiently.
+    \item Data integrity is maintained through a relational database with proper transaction management.
+    \item The platform architecture is optimized to handle high transaction volumes with lower overhead costs, supporting increased MGV through efficient seller onboarding and management.
+\end{itemize}
+
+\section{Overall Description}
+
+\subsection{Product Functions}
+The Bazaar E-Commerce Platform provides the following core functionalities:
+
+\begin{enumerate}
+    \item \textbf{User Management:} Registration, authentication, and role-based access control (Buyer, Seller, Admin).
+    \item \textbf{Product Management:} Sellers can create, update, and delete product listings with category-based commission rates.
+    \item \textbf{Shopping Cart:} Buyers can add products to cart, update quantities, and view cart totals.
+    \item \textbf{Order Processing:} Complete checkout flow with payment processing (Credit Card, Cash on Delivery).
+    \item \textbf{Order Tracking:} Real-time order status updates from PENDING to DELIVERED.
+    \item \textbf{Review System:} Dual rating system for products and sellers with comment functionality.
+    \item \textbf{Return Management:} 7-day return window for delivered orders with seller approval workflow.
+    \item \textbf{Commission Calculation:} Category-based commission rates with automatic calculation and seller earnings tracking.
+    \item \textbf{Reporting:} Earnings reports for sellers, order history for buyers, and system-wide analytics for admins.
+    \item \textbf{Payment Processing:} Multiple payment methods with transaction recording and commission deduction.
+\end{enumerate}
+
+\subsection{List of Use Cases}
+
+\begin{enumerate}
+    \item UC001: Register User
+    \item UC002: Authenticate User
+    \item UC003: Search Product
+    \item UC004: Manage Product Listing
+    \item UC005: Add Products to Cart
+    \item UC006: Process Payment
+    \item UC007: Track Order
+    \item UC008: Return Product
+    \item UC009: Review Product
+    \item UC010: Apply Seller Fee
+    \item UC011: View Order History
+    \item UC012: Manage Account Setting
+\end{enumerate}
+
+\section{Domain Model}
+
+[Domain Model Diagram will be inserted here]
+
+\section{Use Case Diagram}
+
+[Use Case Diagram will be inserted here]
+
+\section{Sequence Diagrams}
+
+\subsection{Sequence Diagram 1: Manage Product Listing (UC004)}
+[Sequence Diagram 1 will be inserted here]
+
+\subsection{Sequence Diagram 2: Return Product (UC008)}
+[Sequence Diagram 2 will be inserted here]
+
+\subsection{Sequence Diagram 3: Add Products to Cart (UC005)}
+[Sequence Diagram 3 will be inserted here]
+
+\subsection{Sequence Diagram 4: Process Payment (UC006)}
+[Sequence Diagram 4 will be inserted here]
+
+\section{System Sequence Diagrams}
+
+\subsection{System Sequence Diagram 1: Manage Product Listing (UC004)}
+[System Sequence Diagram 1 will be inserted here]
+
+\subsection{System Sequence Diagram 2: Return Product (UC008)}
+[System Sequence Diagram 2 will be inserted here]
+
+\subsection{System Sequence Diagram 3: Add Products to Cart (UC005)}
+[System Sequence Diagram 3 will be inserted here]
+
+\subsection{System Sequence Diagram 4: Process Payment (UC006)}
+[System Sequence Diagram 4 will be inserted here]
+
+\section{Class Diagram}
+
+[Class Diagram will be inserted here]
+
+\end{document}
+
